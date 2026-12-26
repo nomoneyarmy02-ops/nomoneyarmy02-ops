@@ -1,16 +1,20 @@
-## Hi there 👋
+## カン・ナヒョン ／ KANG NAHYUN
 
-<!--
-**nomoneyarmy02-ops/nomoneyarmy02-ops** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**UI/UX & Visual Design**
 
-Here are some ideas to get you started:
+多様な経験と視点から、新しい価値を形にするデザイナーです。
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+桑沢デザイン研究所 総合デザイン科 ビジュアルデザイン専攻（2028年卒業予定）
+
+### Works
+
+| Project | 内容 | 領域 |
+|:---|:---|:---|
+| **Suu** | 肌悩みから商品を選べるスキンケアブランドのECサイトとアプリ（架空ブランド） | Web・App |
+| **CANVAS SHIBUYA** | 渋谷のアートホテルのブランドサイト（架空ブランド） | Web |
+| **SUMMIT BURGER** | 空からバーガーが降る、デリバリー中心のサイトとアプリ（架空ブランド） | Web・App |
+| **VEGETARIA DAIKANYAMA** | 「いい野菜を、もっと日常に。」を掲げる八百屋のブランディング | Brand |
+
+### Tools
+
+Figma ・ Illustrator ・ Photoshop ・ InDesign
