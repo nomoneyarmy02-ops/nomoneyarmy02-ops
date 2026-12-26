@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suu オンラインストア</title>
+<meta name="claude:search" content="Suuという架空のスキンケアブランドのオンラインストアのデモサイトです。写真が自動で切り替わるトップページから商品を選び、カートに入れて、ログインや会員登録、お届け先とお支払いの入力、注文確定まで操作できます。白とベージュの余白に深いグリーンを合わせた、ミニマルな化粧品ECサイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--sf:#F3F3EF;--ink:#1F211F;--sub:#6F716C;--line:#DCDCD6;--sage:#2F4A3F;--sl:#E3EAE4;--sans:"Noto Sans JP",system-ui,sans-serif;--serif:"Noto Serif JP",serif;--en:"Cormorant Garamond",serif;--ease:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;line-height:1.5}
+p{margin:0}
+.wrap{width:min(1280px,100% - 160px);margin-inline:auto}
+@media(max-width:900px){.wrap{width:calc(100% - 40px)}}
+.eb{font:italic 400 22px/1.3 var(--en);color:var(--sage)}
+.ttl{font-size:clamp(26px,3vw,38px)}
+.lead{color:var(--sub)}
+.lead.sm{font-size:14px}
+.eb.s{font-size:18px}
+.t2{font:500 22px/1.5 var(--serif)}
+.hint{font-size:12px;color:var(--sub);line-height:1.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 32px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:15px;font-weight:500;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+.btn:hover{background:var(--sage);border-color:var(--sage)}
+.btn:active{transform:scale(.98)}
+.btn.o{background:transparent;color:var(--ink)}
+.btn.o:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.l{background:#fff;color:var(--ink);border-color:#fff}.btn.l:hover{background:var(--sl);border-color:var(--sl)}
+.btn.ol{background:transparent;color:#fff;border-color:#fff}.btn.ol:hover{background:#fff;color:var(--sage)}
+.btn.w{width:100%}
+.btn[disabled]{opacity:.4;pointer-events:none}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+.link{color:var(--sub);font-size:13px;cursor:pointer;background:none;border:0;padding:0}
+.link:hover{color:var(--ink)}
+[data-r]{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+[data-r=img]{opacity:1;transform:none;clip-path:inset(0 0 100% 0);transition:clip-path 1.3s var(--ease);transition-delay:var(--d,0s)}
+[data-r].in{opacity:1;transform:none}[data-r=img].in{clip-path:inset(0 0 0 0)}
+.ph{background:var(--sf);object-fit:cover;width:100%;height:100%}
+#view{transition:opacity .35s var(--ease)}#view.out{opacity:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none;clip-path:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{background:var(--sage);color:#fff;font-size:12px;text-align:center;padding:6px 16px;line-height:1.6}
+.hd{position:sticky;top:0;z-index:50;transition:background .4s,box-shadow .4s}
+.hd.clear{background:transparent}.hd.solid{background:rgba(255,255,255,.96);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px)}
+.hd .in{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
+.logo{font:500 36px/1 var(--en);letter-spacing:.01em}
+.nav{display:flex;gap:40px;font-size:14px}
+.nav a{position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.ic{display:flex;gap:6px;align-items:center}
+.ib{position:relative;display:grid;place-items:center;width:44px;height:44px;border:0;background:none;cursor:pointer;border-radius:999px}
+.ib:hover{background:rgba(0,0,0,.05)}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--sage);color:#fff;font-size:11px;line-height:18px;text-align:center}
+.badge:empty,.badge[data-n="0"]{display:none}
+.badge.pop{animation:pop .5s var(--ease)}
+@keyframes pop{40%{transform:scale(1.4)}}
+.menu-b{display:none}
+.drawer{position:fixed;inset:0;z-index:80;pointer-events:none}
+.drawer .bg{position:absolute;inset:0;background:rgba(31,33,31,.4);opacity:0;transition:opacity .4s}
+.drawer .pn{position:absolute;top:0;left:0;bottom:0;width:min(320px,85vw);background:#fff;padding:24px;transform:translateX(-100%);transition:transform .5s var(--ease);display:flex;flex-direction:column;gap:8px}
+.drawer.open{pointer-events:auto}.drawer.open .bg{opacity:1}.drawer.open .pn{transform:none}
+.drawer .pn a{padding:12px 0;font-size:16px;border-bottom:1px solid var(--line)}
+@media(max-width:900px){.nav{display:none}.menu-b{display:grid}.hd .in{height:60px}.hd .logo{font-size:30px;position:absolute;left:50%;transform:translateX(-50%)}}
+</style>
+<div class="demo">このサイトは授業課題のために作ったデモです。架空のブランドのため、実際の販売・決済は行われません。</div>
+<header class="hd solid" id="hd">
+ <div class="wrap in">
+  <button class="ib menu-b" id="menuB" aria-label="メニューを開く"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a href="#top" class="logo" aria-label="Suu トップへ">Suu</a>
+  <nav class="nav" aria-label="メインメニュー">
+   <a href="#shop">フェイスケア</a><a href="#shop" data-cat="hair">ヘアケア</a><a href="#shop" data-cat="body">ボディケア</a><a href="#shop" data-cat="frag">フレグランス</a><a href="#top" data-jump="story">ブランドストーリー</a><a href="#top" data-jump="faq">よくある質問</a>
+  </nav>
+  <div class="ic">
+   <a class="ib" href="#login" id="acct" aria-label="アカウント"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0"/></svg></a>
+   <a class="ib" href="#cart" aria-label="カート"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 14H7L6 7Zm3 0a3 3 0 0 1 6 0"/></svg><span class="badge" id="badge"></span></a>
+  </div>
+ </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true"><div class="bg" data-close></div><div class="pn">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="logo" style="position:static;transform:none">Suu</span><button class="ib" data-close aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <a href="#shop" data-close>フェイスケア</a><a href="#shop" data-cat="hair" data-close>ヘアケア</a><a href="#shop" data-cat="body" data-close>ボディケア</a><a href="#shop" data-cat="frag" data-close>フレグランス</a><a href="#top" data-jump="story" data-close>ブランドストーリー</a><a href="#top" data-jump="faq" data-close>よくある質問</a><a href="#login" data-close id="acct2">ログイン</a>
+</div></div>
+
+<main id="view"></main>
+
+<style>
+.ft{background:var(--sf);padding:80px 0 40px;margin-top:0}
+.ft .top{display:flex;justify-content:space-between;gap:48px;flex-wrap:wrap}
+.ft .co p{font-size:13px;color:var(--sub);line-height:1.9}
+.ft .lk{display:flex;gap:72px;flex-wrap:wrap}
+.ft .lk h4{margin:0 0 12px;font:500 14px/1.5 var(--sans)}
+.ft .lk a{display:block;font-size:13px;color:var(--sub);padding:4px 0}.ft .lk a:hover{color:var(--ink)}
+.ft .bt{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:56px;padding-top:24px;font-size:12px;color:var(--sub)}
+@media(max-width:900px){.ft{padding:48px 0 120px}.ft .lk{gap:40px}}
+</style>
+<footer class="ft">
+ <div class="wrap">
+  <div class="top">
+   <div class="co"><div class="logo">Suu</div><div class="eb" style="font-size:18px;margin:8px 0 18px">Simple &amp; Clear Skincare</div>
+    <p>株式会社蓮川化粧品（架空の会社です）<br>〒150-0041 東京都渋谷区神南1-12-3 岩田ビル22F<br>TEL 03-1234-5678（受付時間 平日10:00〜18:00、土日祝を除く）<br>info@example.com</p></div>
+   <div class="lk">
+    <div><h4>商品</h4><a href="#shop">フェイスケア</a><a href="#shop" data-cat="hair">ヘアケア</a><a href="#shop" data-cat="body">ボディケア</a><a href="#shop" data-cat="frag">フレグランス</a></div>
+    <div><h4>Suuについて</h4><a href="#top" data-jump="story">ブランドストーリー</a><a href="#top" data-jump="ing">成分と使い方</a><a href="#top" data-jump="voices">レビュー</a></div>
+    <div><h4>サポート</h4><a href="#top" data-jump="faq">よくある質問</a><a href="#mypage">マイページ</a><a href="#cart">カート</a></div>
+   </div>
+  </div>
+  <div class="bt"><span>© 2026 Suu cosmetics. 授業課題のデモサイトです。</span><span>プライバシーポリシー　／　特定商取引法に基づく表記</span></div>
+ </div>
+</footer><p style="margin:0;padding:12px 16px;text-align:center;font-size:12px;background:#111;color:#bbb">架空ブランドのデザイン作品です。実在の店舗・サービスではなく、予約・注文はできません。個人情報は入力しないでください。</p>
+
+<style>
+.toast{position:fixed;left:50%;bottom:32px;z-index:90;transform:translate(-50%,24px);opacity:0;background:var(--ink);color:#fff;padding:14px 20px;border-radius:999px;font-size:14px;display:flex;gap:16px;align-items:center;transition:.45s var(--ease);pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast a{color:var(--sl);text-decoration:underline;white-space:nowrap}.toast span{white-space:nowrap}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 20px 20px;background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.06);display:none;transform:translateY(100%);transition:transform .45s var(--ease)}
+.sticky-cta.on{transform:none}
+@media(max-width:900px){.sticky-cta{display:block}.toast{bottom:96px}}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sticky-cta" id="scta"><a class="btn w" href="#shop">肌に合うケアを探す</a></div>
+
+<style>
+/* hero */
+.hero{position:relative;height:calc(100svh - 28px);min-height:620px;max-height:900px;margin-top:-84px;overflow:hidden;background:var(--sf)}
+.sl{position:absolute;inset:0;pointer-events:none}
+.sl.on{pointer-events:auto}
+.sl .im{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity 1.4s var(--ease),transform 7s linear}
+.sl.on .im{opacity:1;transform:scale(1)}
+.sl .im img{width:100%;height:100%;object-fit:cover}
+.sl.half .im{left:50%}
+.sl .cp{position:absolute;left:max(80px,calc((100% - 1280px)/2));top:50%;transform:translateY(-38%);width:min(560px,40%);display:grid;gap:24px}
+.sl .cp>*{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.sl.on .cp>*{opacity:1;transform:none}
+.sl.on .cp>*:nth-child(2){transition-delay:.15s}.sl.on .cp>*:nth-child(3){transition-delay:.3s}.sl.on .cp>*:nth-child(4){transition-delay:.45s}
+.sl .cp h1{font-size:clamp(28px,3vw,42px);line-height:1.55}
+.sl .cp p{color:var(--sub);white-space:pre-line}
+.sl .bs{display:flex;gap:12px;flex-wrap:wrap}
+.hctl{position:absolute;left:max(80px,calc((100% - 1280px)/2));bottom:48px;display:flex;align-items:center;gap:20px;z-index:3}
+.bars{display:flex;gap:8px}
+.bar{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;align-items:center}
+.bar i{display:block;height:2px;background:var(--line);position:relative;overflow:hidden;transition:width .6s var(--ease);width:28px}
+.bar.on i{width:56px}
+.bar.on i::after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:left;animation:prog var(--dur,6s) linear forwards}
+.hero.paused .bar.on i::after{animation-play-state:paused}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.cnt{font:500 14px var(--en)}
+.arr{display:flex;gap:4px}
+.arr button{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.7);cursor:pointer;font-size:16px}
+.arr button:hover{background:#fff}
+@media(max-width:900px){
+ .hero{height:auto;min-height:0;max-height:none;margin-top:-60px;display:grid}
+ .sl{position:relative;grid-area:1/1;display:grid;grid-template-rows:auto auto;opacity:0;transition:opacity .8s}
+ .sl.on{opacity:1}
+ .sl .im,.sl.half .im{position:relative;left:0;height:62svh;min-height:380px}
+ .sl .cp{position:relative;left:auto;top:auto;transform:none;width:auto;padding:28px 20px 96px;gap:16px}
+ .sl .bs .btn{width:100%}
+ .hctl{left:20px;bottom:36px}
+ .arr{display:none}
+}
+</style>
+
+<style>
+/* sections */
+.sec{padding:140px 0}
+.sec.sf{background:var(--sf)}
+.sh{display:grid;gap:12px;margin-bottom:48px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:500;cursor:pointer;transition:.25s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:#fff}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 24px}
+.card{display:grid;gap:18px;cursor:pointer}
+.card .pic{aspect-ratio:3/4;overflow:hidden;background:var(--sf)}
+.card .pic img{transition:transform 1.2s var(--ease)}
+.card:hover .pic img{transform:scale(1.05)}
+.card .tg{font-size:12px;font-weight:500;color:var(--sage)}
+.card h3{font-size:19px}
+.card .d{font-size:14px;color:var(--sub);line-height:1.7}
+.card .m{font-size:14px;font-weight:500}
+.card .more{font-size:13px;color:var(--sage);font-weight:500;opacity:0;transform:translateX(-8px);transition:.4s var(--ease)}
+.card:hover .more{opacity:1;transform:none}
+.card.hide{display:none}
+.card.fade{animation:fadeup .6s var(--ease) both}
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}}
+.other{display:flex;align-items:center;gap:40px;flex-wrap:wrap;margin-top:64px;font-size:14px}
+.other a:hover{color:var(--sage)}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip .pic{aspect-ratio:427/460;overflow:hidden}
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.caps>div{display:flex;gap:16px}
+.caps b{font:500 30px/1.1 var(--en);color:var(--sage)}
+.caps h3{font-size:19px}.caps p{font-size:14px;color:var(--sub)}
+.voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 24px}
+.vo{display:flex;gap:20px}
+.vo .av{flex:none;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font:500 20px var(--en);color:var(--sage)}
+.vo .st{font-size:12px;color:var(--sage);letter-spacing:.1em}
+.vo q{display:block;font-weight:500;quotes:"「" "」"}
+.vo small{font-size:13px;color:var(--sub)}
+.note{font-size:12px;color:var(--sub);margin-top:40px}
+.ing{display:grid;grid-template-columns:minmax(0,652fr) minmax(0,519fr);gap:109px;align-items:center}
+.ing .pic{aspect-ratio:652/820;overflow:hidden;position:relative}
+.ing .pic img{position:absolute;left:0;top:-7.5%;width:100%;height:115%;will-change:transform}
+.lst{border-bottom:1px solid var(--line)}
+.lst>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:24px;padding:16px 0;border-top:1px solid var(--line);align-items:center}
+.lst b{font:500 18px var(--en);color:var(--sage)}
+.lst span{display:block;font-size:13px;color:var(--sub)}
+.sub{font-size:14px;font-weight:500;margin:28px 0 12px}
+.faq{display:grid;grid-template-columns:minmax(0,410fr) minmax(0,761fr);gap:109px}
+.acc{border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;display:flex;gap:20px;align-items:center;padding:26px 0;cursor:pointer;font-weight:500}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary b{font:500 24px/1 var(--en);color:var(--sage)}
+.acc summary span{flex:1}
+.acc summary i{width:20px;height:20px;position:relative;flex:none;transition:transform .4s var(--ease)}
+.acc summary i::before,.acc summary i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.acc summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.acc details[open] summary i{transform:rotate(45deg)}
+.acc .ans{overflow:hidden;transition:height .45s var(--ease)}
+.acc .ans p{padding:0 0 26px 44px;color:var(--sub);font-size:15px}
+.cta{background:var(--sage);color:#fff;border-radius:32px;padding:96px 40px;text-align:center;display:grid;gap:20px;justify-items:center}
+.cta .eb{color:var(--sl)}.cta p{color:var(--sl);font-size:16px}
+.cta .bs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+@media(max-width:900px){
+ .sec{padding:72px 0}.sh{margin-bottom:28px}.lead{font-size:15px}
+ .grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}
+ .card h3{font-size:15px}.card .d,.card .m{font-size:12px}.card .more{opacity:1;transform:none;font-size:12px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}
+ .chip{flex:none}
+ .strip,.caps{grid-template-columns:minmax(0,1fr)}.strip{gap:0}
+ .voices{grid-template-columns:minmax(0,1fr);gap:28px}
+ .ing,.faq{grid-template-columns:minmax(0,1fr);gap:32px}
+ .ing .pic{aspect-ratio:350/300}
+ .cta{border-radius:24px;padding:48px 24px}.cta .bs .btn{width:100%}
+}
+</style>
+
+<style>
+/* sub pages */
+.pg{padding:48px 0 140px}
+.crumb{font-size:12px;color:var(--sub);margin-bottom:28px}
+.crumb a:hover{color:var(--ink)}
+.ptl{display:grid;gap:12px;margin-bottom:40px}
+.ptl.c{justify-items:center;text-align:center}
+.tabs{display:flex;gap:40px;border-bottom:1px solid var(--line);margin-bottom:28px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;border:0;background:none;padding:0 0 14px;font-size:15px;color:var(--sub);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:500;border-color:var(--ink)}
+.fbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:40px}
+.fbar .lb{font-size:14px;font-weight:500}
+.fbar select{margin-left:auto;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:0 16px;background:#fff;font-size:14px}
+.empty{padding:80px 20px;text-align:center;background:var(--sf);border-radius:16px;display:grid;gap:16px;justify-items:center}
+.info{display:flex;gap:24px;align-items:center;background:var(--sf);padding:28px 40px;margin-top:64px;font-size:14px;flex-wrap:wrap;border-radius:16px}
+.pd{display:grid;grid-template-columns:minmax(0,652fr) minmax(0,519fr);gap:109px;align-items:start}
+.gal .main{aspect-ratio:652/780;overflow:hidden;background:var(--sf)}
+.gal .main img{transition:opacity .4s}
+.thumbs{display:flex;gap:12px;margin-top:16px}
+.thumbs button{width:110px;aspect-ratio:110/138;padding:0;border:1px solid transparent;background:var(--sf);cursor:pointer;overflow:hidden}
+.thumbs button[aria-pressed=true]{border-color:var(--ink)}
+.buy{display:grid;gap:24px;position:sticky;top:108px}
+.tags{display:flex;gap:8px}.tags span{background:var(--sl);color:var(--sage);font-size:12px;font-weight:500;border-radius:999px;padding:2px 12px}
+.price{font-size:24px;font-weight:500}
+.fl{font-size:13px;font-weight:500;margin-bottom:10px}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.stp button{width:44px;height:44px;border:0;background:none;cursor:pointer;font-size:16px}
+.stp output{min-width:28px;text-align:center;font-weight:500}
+.ship{font-size:13px;color:var(--sage)}
+.cartg{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:64px;align-items:start}
+.li{display:grid;grid-template-columns:110px minmax(0,1fr) auto auto auto;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.li .pic{aspect-ratio:110/138;overflow:hidden;background:var(--sf)}
+.li h3{font-size:18px}.li small{color:var(--sub);font-size:13px}
+.li .pr{font-weight:500;min-width:72px;text-align:right}
+.sum{background:var(--sf);border-radius:16px;padding:32px;display:grid;gap:16px;position:sticky;top:108px}
+.sum .r{display:flex;justify-content:space-between;font-size:14px}
+.sum .t{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;font-weight:500}
+.sum .t b{font-size:22px;font-weight:500}
+.mini{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;font-size:13px}
+.mini .pic{aspect-ratio:56/70;overflow:hidden;background:var(--sf)}
+.mini small{display:block;color:var(--sub);font-size:12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,519px));gap:24px;justify-content:center}
+.box{border:1px solid var(--line);border-radius:16px;padding:48px;display:grid;gap:20px;align-content:start}
+.box.sf{background:var(--sf);border-color:var(--sf)}
+.form{display:grid;gap:20px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fd{display:grid;gap:8px}
+.fd label{font-size:13px;font-weight:500}
+.fd input,.fd select{height:52px;border:1px solid var(--line);border-radius:8px;padding:0 16px;font-size:16px;background:#fff;transition:border-color .2s}
+.fd input:focus,.fd select:focus{border-color:var(--sage);outline:none;box-shadow:0 0 0 3px var(--sl)}
+.fd .er{font-size:12px;color:#B3261E;min-height:0}
+.fd.bad input,.fd.bad select{border-color:#B3261E}
+.ck{display:flex;gap:12px;align-items:center;font-size:14px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--sage)}
+.msg{font-size:13px;color:#B3261E}
+.steps{display:flex;align-items:center;gap:16px;margin-bottom:40px;flex-wrap:wrap}
+.steps .s{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
+.steps .s i{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px}
+.steps .s.on{color:var(--ink);font-weight:500}.steps .s.on i,.steps .s.dn i{background:var(--sage);border-color:var(--sage);color:#fff}
+.steps hr{width:64px;border:0;border-top:1px solid var(--line);margin:0}.steps hr.dn{border-color:var(--sage)}
+.pay{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pay label{display:flex;gap:16px;align-items:center;padding:20px 24px;cursor:pointer;border-bottom:1px solid var(--line)}
+.pay label:last-child{border-bottom:0}
+.pay label:has(input:checked){background:var(--sf)}
+.pay input{width:20px;height:20px;accent-color:var(--sage)}
+.pay small{display:block;color:var(--sub);font-size:12px}
+.cardf{display:grid;gap:16px;padding:20px;background:var(--sf);border-radius:12px}
+.warn{font-size:12px;color:var(--sage)}
+.cf>div{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:24px;padding:28px 0;border-bottom:1px solid var(--line);font-size:14px}
+.cf{border-top:1px solid var(--line)}
+.cf b{font-weight:500}
+.cf p{white-space:pre-line}
+.done{max-width:640px;margin:0 auto;text-align:center;display:grid;gap:20px;justify-items:center;padding-top:24px}
+.done .ok{width:72px;height:72px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-size:28px;animation:okpop .8s var(--ease) both}
+@keyframes okpop{from{transform:scale(.4);opacity:0}}
+.ord{border:1px solid var(--line);border-radius:12px;padding:20px 24px;display:grid;gap:8px;font-size:14px}
+@media(max-width:900px){
+ .pg{padding:28px 0 72px}
+ .pd,.cartg,.two{grid-template-columns:minmax(0,1fr);gap:32px}
+ .buy,.sum{position:static}
+ .thumbs button{width:22%}
+ .li{grid-template-columns:80px minmax(0,1fr);gap:8px 16px}
+ .li .pic{grid-row:span 3}
+ .li .pr{text-align:left}
+ .box{padding:28px 20px}
+ .cf>div{grid-template-columns:minmax(0,1fr) auto;gap:8px}.cf>div>p{grid-column:1/-1;grid-row:2}
+ .info{padding:20px}
+ .fbar select{margin-left:0}
+ .steps{gap:8px;flex-wrap:nowrap}.steps hr{width:20px}.steps .s:not(.on) span{display:none}
+}
+</style>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const yen=n=>'¥'+n.toLocaleString('ja-JP');
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ss={get(k,d){try{const v=sessionStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const IMG=n=>`img/${n}.jpg`;
+const P=[
+ {id:'lotion',cat:'face',en:'Face Lotion',name:'Suu フェイスローション',type:'化粧水',tags:['乾燥','くすみ'],short:'肌のリズムを整える、みずみずしい化粧水',sizes:[['150mL',3850],['300mL',6600]],rank:1,
+  desc:'肌の自然なリズムを大切にした、みずみずしい化粧水。余分なものを削ぎ落としたシンプルな処方で、乾燥や疲れを感じた肌に必要な潤いを届けます。',gal:['lotion','story-morning','ingredients','story-botanical'],
+  inci:'水、グリセリン、BG、アロエベラ葉エキス、ホホバ種子油、ヒアルロン酸Na、ベタイン、ペンチレングリコール、クエン酸Na、クエン酸',how:'洗顔後、適量（500円玉大）を手のひらにとり、顔全体を包みこむようになじませます。'},
+ {id:'serum',cat:'face',en:'Clear Serum',name:'Suu クリアセラム',type:'美容液',tags:['くすみ','ハリ不足'],short:'透明感を引き出す、軽やかな美容液',sizes:[['30mL',5500],['50mL',8250]],rank:2,
+  desc:'肌本来の明るさをサポートする、軽いテクスチャーの美容液。ローションのあとに数滴なじませるだけで、すっと肌になじみます。',gal:['serum','story-botanical','ingredients','story-morning'],
+  inci:'水、BG、グリセリン、ナイアシンアミド、アロエベラ葉エキス、ヒアルロン酸Na、キサンタンガム、ペンチレングリコール',how:'ローションのあと、2〜3滴を手のひらに広げ、顔全体にやさしく押さえるようになじませます。'},
+ {id:'cream',cat:'face',en:'Moist Cream',name:'Suu モイストクリーム',type:'クリーム',tags:['乾燥','ハリ不足'],short:'潤いを閉じこめ、朝までしっとり',sizes:[['50g',4950],['50g 詰め替え',4400]],rank:3,
+  desc:'ケアの最後に、潤いを閉じこめるクリーム。べたつかないのに、朝までしっとり続きます。',gal:['cream','story-night','ingredients','story-morning'],
+  inci:'水、スクワラン、グリセリン、シア脂、ホホバ種子油、セラミドNP、ベヘニルアルコール、トコフェロール',how:'セラムのあと、パール粒大を指先にとり、顔の5か所に置いてから全体に広げます。'},
+ {id:'cleansing',cat:'face',en:'Cleansing Milk',name:'Suu クレンジングミルク',type:'メイク落とし',tags:['ゆらぎ'],short:'肌にやさしく、汚れだけを落とす',sizes:[['150mL',3080],['300mL',5280]],rank:4,
+  desc:'肌にやさしいミルクタイプのメイク落とし。必要な潤いを残しながら、メイクや汚れだけを落とします。',gal:['cleansing','story-morning','ingredients','story-botanical'],
+  inci:'水、ミネラルオイル、グリセリン、BG、ホホバ種子油、アロエベラ葉エキス、カルボマー、水酸化K',how:'乾いた手に2プッシュとり、顔全体になじませてメイクと浮かせたら、ぬるま湯で洗い流します。'}];
+const pById=id=>P.find(p=>p.id===id);
+const CATS=[['face','フェイスケア'],['hair','ヘアケア'],['body','ボディケア'],['frag','フレグランス']];
+const CON=['すべて','乾燥','くすみ','ゆらぎ','ハリ不足'];
+const FAQ=[['敏感肌でも使えますか？','アレルギーテスト済みですが、すべての方に刺激が起きないわけではありません。気になる方は腕の内側でお試しください。'],['どの順番で使えばいいですか？','洗顔後、ローション → セラム → クリームの順にお使いください。メイク落としにはクレンジングミルクを。'],['1本でどのくらい使えますか？','フェイスローション150mLは、朝晩の使用で約2か月が目安です。'],['定期便やギフト包装はありますか？','定期便は毎回10%オフでお届けします。ギフト包装はカートで無料で選べます。']];
+let state={cat:'face',con:'すべて',sort:'rec'};
+
+/* cart */
+const cart={items(){return store.get('suu_cart',[])},save(a){store.set('suu_cart',a);badge(true)},
+ add(id,size,q){const a=this.items();const f=a.find(x=>x.id===id&&x.size===size);if(f)f.qty=Math.min(9,f.qty+q);else a.push({id,size,qty:q});this.save(a)},
+ count(){return this.items().reduce((s,x)=>s+x.qty,0)},
+ lines(){return this.items().map(x=>{const p=pById(x.id);if(!p)return null;const s=p.sizes[x.size]||p.sizes[0];return{...x,p,label:s[0],price:s[1],sum:s[1]*x.qty}}).filter(Boolean)},
+ totals(pay){const sub=this.lines().reduce((s,x)=>s+x.sum,0);const ship=sub>=5000||sub===0?0:550;const fee=pay==='cod'?330:0;return{sub,ship,fee,total:sub+ship+fee}}};
+const badge=pop=>{const b=$('#badge');const n=cart.count();b.textContent=n||'';b.dataset.n=n;if(pop){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}};
+
+/* auth (demo only: kept in this browser) */
+const hash=async s=>{try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('suu:'+s));return[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){return 'x'+s.length}};
+const auth={users(){return store.get('suu_users',{})},me(){const e=store.get('suu_session',null);return e?this.users()[e]||null:null},
+ login(e){store.set('suu_session',e);acct()},logout(){store.set('suu_session',null);acct()}};
+const acct=()=>{const m=auth.me();$('#acct').href=m?'#mypage':'#login';$('#acct2').textContent=m?'マイページ':'ログイン';$('#acct2').href=m?'#mypage':'#login'};
+
+let tt;const toast=(h)=>{const t=$('#toast');t.innerHTML=h;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)};
+
+/* templates */
+const card=(p,i=0)=>`<article class="card" data-r style="--d:${(i%4)*.12}s" data-go="product-${p.id}" data-tags="${p.tags.join(' ')}" tabindex="0" role="link" aria-label="${esc(p.name)}">
+ <div class="pic"><img class="ph" src="${IMG(p.id)}" alt="${esc(p.name)}" loading="lazy"></div>
+ <div style="display:grid;gap:6px"><span class="tg">${p.tags.join(' ／ ')}</span><h3>${esc(p.name)}</h3><p class="d">${esc(p.short)}</p><span class="m">${p.sizes[0][0]} ／ ${yen(p.sizes[0][1])}</span><span class="more">このアイテムを見る　→</span></div></article>`;
+const chips=(cur)=>`<div class="chips" role="group" aria-label="肌の悩みで絞り込む">${CON.map(c=>`<button class="chip" data-con="${c}" aria-pressed="${c===cur}">${c}</button>`).join('')}</div>`;
+const crumb=a=>`<nav class="crumb" aria-label="パンくず"><a href="#top">トップ</a>${a.map(([t,h])=>`　／　${h?`<a href="#${h}">${t}</a>`:t}`).join('')}</nav>`;
+const steps=n=>`<div class="steps">${['お届け先・お支払い','ご注文内容の確認','ご注文完了'].map((l,i)=>`${i?`<hr class="${i<=n?'dn':''}">`:''}<div class="s ${i===n?'on':i<n?'dn':''}"><i>${i<n?'✓':i+1}</i><span>${l}</span></div>`).join('')}</div>`;
+const sumBox=(pay,extra='',mini=false)=>{const t=cart.totals(pay);return `<aside class="sum"><b style="font-weight:500">${mini?'ご注文内容':'ご注文金額'}</b>
+ ${mini?cart.lines().map(x=>`<div class="mini"><div class="pic"><img class="ph" src="${IMG(x.id)}" alt=""></div><div>${esc(x.p.name)}<small>${esc(x.label)} × ${x.qty}</small></div><span>${yen(x.sum)}</span></div>`).join(''):''}
+ <div class="r"><span>小計</span><span>${yen(t.sub)}</span></div><div class="r"><span>送料</span><span>${t.ship?yen(t.ship):'無料'}</span></div>${t.fee?`<div class="r"><span>代引手数料</span><span>${yen(t.fee)}</span></div>`:''}
+ <div class="t"><span>合計（税込）</span><b>${yen(t.total)}</b></div>${extra}</aside>`};
+
+const SLIDES=[
+ {img:'hero-pc',sp:'hero-sp',alt:'石の台に並んだSuuのフェイスケア4品',eb:'Simple & Clear Skincare',h:'余分なものを削ぎ落とし、<br>肌本来の透明感へ。',p:'乾燥や疲れを感じた肌に、必要な潤いだけを。\nSuuは、毎日のケアを心地よいひとときに変える\nシンプルで洗練されたスキンケアブランドです。',b:[['#shop','肌に合うケアを探す',''],['#top','成分と使い方を見る','o','ing']]},
+ {img:'story-morning',half:1,alt:'朝の光の中のSuu フェイスローション',eb:'Face Lotion',h:'肌のリズムを整える、<br>みずみずしい一本。',p:'Suu フェイスローション　150mL ／ ¥3,850\n洗顔後の肌に、すっとなじむ化粧水です。',b:[['#product-lotion','フェイスローションを見る','']]},
+ {img:'story-botanical',half:1,alt:'植物の葉とSuu クリアセラム',eb:'Ingredients',h:'何が入っているか、<br>すべて公開しています。',p:'植物由来の保湿成分を中心に、必要なものだけ。\n成分と使い方を、分かりやすくお伝えします。',b:[['#top','成分と使い方を見る','o','ing']]}];
+
+const V={
+top(){return `
+<section class="hero" id="hero" aria-roledescription="カルーセル" aria-label="特集">
+${SLIDES.map((s,i)=>`<div class="sl${s.half?' half':''}${i===0?' on':''}" aria-hidden="${i!==0}">
+ <div class="im"><picture>${s.sp?`<source media="(max-width:900px)" srcset="${IMG(s.sp)}">`:''}<img class="ph" src="${IMG(s.img)}" alt="${s.alt}" ${i?'loading="lazy"':''}></picture></div>
+ <div class="cp"><span class="eb">${s.eb}</span>${i===0?`<h1>${s.h}</h1>`:`<h2 style="font-size:clamp(28px,3vw,42px);line-height:1.55">${s.h}</h2>`}<p>${s.p}</p>
+ <div class="bs">${s.b.map(([h,l,c,j])=>`<a class="btn ${c}" href="${h}" ${j?`data-jump="${j}"`:''} tabindex="${i?-1:0}">${l}</a>`).join('')}</div></div></div>`).join('')}
+ <div class="hctl"><div class="bars">${SLIDES.map((s,i)=>`<button class="bar${i===0?' on':''}" data-i="${i}" aria-label="スライド${i+1}"><i></i></button>`).join('')}</div><span class="cnt" id="cnt">01 / 03</span>
+ <div class="arr"><button id="prev" aria-label="前のスライド">←</button><button id="next" aria-label="次のスライド">→</button></div></div>
+</section>
+
+<section class="sec" id="lineup"><div class="wrap">
+ <div class="sh"><span class="eb" data-r>Line up</span><h2 class="ttl" data-r style="--d:.1s">肌の悩みから選ぶ、フェイスケア</h2><p class="lead" data-r style="--d:.2s">いまの肌の状態に合わせて、必要なアイテムだけを。<br>Suuのフェイスケアは4つのアイテムでシンプルに。</p></div>
+ <div data-r style="margin-bottom:40px">${chips('すべて')}</div>
+ <div class="grid4" id="tg">${P.map(card).join('')}</div>
+ <div class="other" data-r><span class="eb s">Other lines</span><a href="#shop" data-cat="hair">ヘアケアを見る　→</a><a href="#shop" data-cat="body">ボディケアを見る　→</a><a href="#shop" data-cat="frag">フレグランスを見る　→</a></div>
+</div></section>
+
+<section class="sec" id="story"><div class="wrap">
+ <div class="sh"><span class="eb" data-r>Our story</span><h2 class="ttl" data-r style="--d:.1s">シンプルでありながら、心に残る感動を。</h2><p class="lead" data-r style="--d:.2s">肌へのやさしさと、心地よさ。<br>Suuが大切にしている3つのこと。</p></div>
+ <div class="strip">${[['story-morning','朝の光の中のフェイスローション'],['story-botanical','植物の葉とクリアセラム'],['story-night','夜の灯りの中のモイストクリーム']].map(([n,al],i)=>`<div class="pic" data-r="img" style="--d:${i*.18}s"><img class="ph" src="${IMG(n)}" alt="${al}" loading="lazy"></div>`).join('')}</div>
+ <div class="caps">${[['素肌のリズムに寄りそう','肌本来のリズムを大切に、必要なものだけを届けます。'],['余分なものを削ぎ落とす','無駄を省いた潔さが、毎日のケアを心地よくします。'],['内面から輝く透明感','どんな肌にも調和する、透明感あふれる美しさへ。']].map(([h,p],i)=>`<div data-r style="--d:${i*.15}s"><b>0${i+1}</b><div><h3>${h}</h3><p>${p}</p></div></div>`).join('')}</div>
+</div></section>
+
+<section class="sec sf" id="voices"><div class="wrap">
+ <div class="sh"><span class="eb" data-r>Voices</span><h2 class="ttl" data-r style="--d:.1s">使っている人の声</h2><p class="lead" data-r style="--d:.2s">Suuを毎日のケアに取り入れている方の感想です。</p></div>
+ <div class="voices">${[['べたつかないのに、朝までしっとり。','32歳・乾燥肌'],['香りが控えめで、仕事の日にもちょうどいい。','30歳・普通肌'],['成分がシンプルで、毎日安心して使える。','28歳・混合肌'],['洗面台になじむ、すっきりしたデザイン。','39歳・普通肌'],['肌がゆらぐ時期も、やさしく使えました。','36歳・敏感肌'],['使い方が分かりやすく、続けやすい。','27歳・乾燥肌']].map(([q,m],i)=>`<div class="vo" data-r style="--d:${(i%2)*.12}s"><span class="av">S</span><div><span class="st">★★★★★</span><q>${q}</q><small>${m}</small></div></div>`).join('')}</div>
+ <p class="note">※掲載しているレビューは、課題のために作ったサンプルです。</p>
+</div></section>
+
+<section class="sec" id="ing"><div class="wrap ing">
+ <div class="pic" data-r="img"><img class="ph" id="para" src="${IMG('ingredients')}" alt="クリームのテクスチャー" loading="lazy"></div>
+ <div><div class="sh" style="margin-bottom:8px"><span class="eb" data-r>Ingredients &amp; How to use</span><h2 class="ttl" data-r style="--d:.1s">何が入っていて、<br>どう使うのか。</h2><p class="lead" data-r style="--d:.2s">Suuは、すべての成分と使い方を公開しています。<br>はじめての方にも分かりやすく、安心して選べるように。</p></div>
+ <p class="sub" data-r>主な成分</p><div class="lst" data-r>${[['植物由来の保湿成分','乾燥から肌を守り、必要な潤いを届ける'],['肌にやさしい天然オイル','柔らかく、しなやかな素肌へ'],['透明感を引き出すエキス','肌本来の明るさをサポート']].map(([a,b],i)=>`<div><b>0${i+1}</b><p>${a}<span>${b}</span></p></div>`).join('')}</div>
+ <p class="sub" data-r>使い方</p><div class="lst" data-r>${['ローションで肌をととのえる','セラムで必要な潤いを届ける','クリームで潤いを閉じこめる'].map((a,i)=>`<div><b>STEP ${i+1}</b><p>${a}</p></div>`).join('')}</div>
+ <a class="btn o" href="#product-lotion" style="margin-top:28px" data-r>全成分を確認する</a></div>
+</div></section>
+
+<section class="sec" id="faq" style="padding-top:0"><div class="wrap faq">
+ <div class="sh" style="align-content:start"><span class="eb" data-r>FAQ</span><h2 class="ttl" data-r style="--d:.1s">よくある質問</h2><p class="lead" data-r style="--d:.2s">分からないことがあれば、<br>お気軽にお問い合わせください。</p></div>
+ <div class="acc" data-r>${FAQ.map(([q,a])=>`<details><summary><b>Q</b><span>${q}</span><i></i></summary><div class="ans"><p>${a}</p></div></details>`).join('')}</div>
+</div></section>
+
+<section style="padding:0 0 140px"><div class="wrap"><div class="cta" data-r>
+ <span class="eb">Find your Suu</span><h2 class="ttl" style="color:#fff">あなたの肌に合うSuuを見つけよう</h2><p>肌の悩みから、ぴったりのケアをご提案します。</p>
+ <div class="bs"><a class="btn l" href="#shop">肌に合うケアを探す</a><a class="btn ol" href="#shop">商品を選んで購入する</a></div>
+</div></div></section>`},
+
+shop(){const c=state.cat;const list=P.filter(p=>p.cat===c);return `<div class="pg"><div class="wrap">
+ ${crumb([['商品一覧']])}
+ <div class="ptl"><span class="eb" data-r>Shop</span><h1 class="ttl" data-r style="--d:.1s">商品一覧</h1><p class="lead" data-r style="--d:.2s">肌の状態に合わせて、必要なアイテムだけを選べます。</p></div>
+ <div class="tabs" role="tablist">${CATS.map(([k,l])=>`<button role="tab" data-cat2="${k}" aria-selected="${k===c}">${l}</button>`).join('')}</div>
+ ${list.length?`<div class="fbar"><span class="lb">肌の悩み</span>${chips(state.con)}<select id="sort" aria-label="並び替え"><option value="rec">おすすめ順</option><option value="low">価格が安い順</option><option value="high">価格が高い順</option></select></div>
+ <div class="grid4" id="tg"></div>`:`<div class="empty" data-r><span class="eb">Coming soon</span><h2 class="t2">${CATS.find(x=>x[0]===c)[1]}は準備中です</h2><p class="lead">このデモサイトでは、フェイスケアの4アイテムを販売しています。</p><button class="btn o" data-cat2="face">フェイスケアを見る</button></div>`}
+ <div class="info" data-r><span class="eb">Free shipping</span><span>5,000円（税込）以上のご注文で送料無料。定期便なら毎回10%オフでお届けします。</span></div>
+</div></div>`},
+
+product(id){const p=pById(id);if(!p)return V.notfound();return `<div class="pg"><div class="wrap">
+ ${crumb([['商品一覧','shop'],[esc(p.name)]])}
+ <div class="pd">
+  <div class="gal" data-r><div class="main"><img class="ph" id="gm" src="${IMG(p.gal[0])}" alt="${esc(p.name)}"></div>
+   <div class="thumbs">${p.gal.map((g,i)=>`<button data-g="${g}" aria-pressed="${i===0}" aria-label="${['商品写真','使用イメージ','テクスチャー','成分イメージ'][i]}を表示"><img class="ph" src="${IMG(g)}" alt="" loading="lazy"></button>`).join('')}</div></div>
+  <div class="buy" data-r style="--d:.15s">
+   <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+   <div style="display:grid;gap:4px"><span class="eb">${p.en}</span><h1 class="ttl">${esc(p.name)}</h1><span class="lead sm">${p.type}</span></div>
+   <span class="price" id="price">${yen(p.sizes[0][1])}<small style="font-size:14px;font-weight:400">（税込）</small></span>
+   <p class="lead">${p.desc}</p>
+   <div><div class="fl">容量</div><div class="chips" id="sz">${p.sizes.map((s,i)=>`<button class="chip" data-s="${i}" aria-pressed="${i===0}">${s[0]} ／ ${yen(s[1])}</button>`).join('')}</div></div>
+   <div><div class="fl">数量</div><div class="stp"><button data-q="-1" aria-label="減らす">−</button><output id="qty">1</output><button data-q="1" aria-label="増やす">＋</button></div></div>
+   <div style="display:grid;gap:10px"><button class="btn w" id="add">カートに入れる</button><button class="btn o w" id="now">今すぐ購入する</button></div>
+   <span class="ship">5,000円以上で送料無料　／　定期便なら毎回10%オフ</span>
+   <div class="acc">${[['全成分',p.inci],['使い方',p.how],['配送・返品について','ご注文から2〜4日でお届けします。未開封の場合は、到着後8日以内であれば返品できます。']].map(([q,a],i)=>`<details ${i===1?'open':''}><summary><span>${q}</span><i></i></summary><div class="ans"><p style="padding-left:0">${a}</p></div></details>`).join('')}</div>
+  </div>
+ </div>
+ <div style="margin-top:140px"><div class="sh"><span class="eb" data-r>Pair with</span><h2 class="ttl" data-r style="--d:.1s">一緒に使いたいアイテム</h2></div>
+ <div class="grid4">${P.filter(x=>x.id!==p.id).map(card).join('')}</div></div>
+</div></div>`},
+
+cart(){const L=cart.lines();return `<div class="pg"><div class="wrap">${crumb([['カート']])}
+ <div class="ptl"><span class="eb" data-r>Cart</span><h1 class="ttl" data-r style="--d:.1s">カート</h1></div>
+ ${L.length?`<div class="cartg"><div><div style="border-top:1px solid var(--line)">${L.map((x,i)=>`<div class="li" data-r style="--d:${i*.08}s"><a class="pic" href="#product-${x.id}"><img class="ph" src="${IMG(x.id)}" alt=""></a>
+  <div><h3>${esc(x.p.name)}</h3><small>${x.p.type}　${esc(x.label)}　${yen(x.price)}</small></div>
+  <div class="stp"><button data-cq="-1" data-k="${i}" aria-label="減らす">−</button><output>${x.qty}</output><button data-cq="1" data-k="${i}" aria-label="増やす">＋</button></div>
+  <span class="pr">${yen(x.sum)}</span><button class="link" data-rm="${i}" aria-label="${esc(x.p.name)}をカートから削除">カートから削除</button></div>`).join('')}</div>
+  <p class="ship" style="margin-top:24px">${cart.totals().sub>=5000?'5,000円以上のご注文のため、送料は無料です。':`あと${yen(5000-cart.totals().sub)}のご購入で送料無料になります。`}</p></div>
+  ${sumBox('',`<a class="btn w" href="#checkout">ご購入手続きへ</a><a class="btn o w" href="#shop">買い物を続ける</a>`)}</div>`
+ :`<div class="empty" data-r><span class="eb">Your cart is empty</span><h2 class="t2">カートに商品がありません</h2><a class="btn" href="#shop">商品一覧を見る</a></div>`}
+</div></div>`},
+
+login(){const back=ss.get('suu_after','');return `<div class="pg"><div class="wrap">${crumb([['ログイン']])}
+ <div class="ptl c"><span class="eb" data-r>Sign in</span><h1 class="ttl" data-r style="--d:.1s">ログイン</h1></div>
+ <div class="two">
+  <form class="box form" id="lf" novalidate data-r><h2 class="t2">会員の方</h2>
+   ${fd('email','メールアドレス','email','','email')}${fd('pass','パスワード','password','','current-password')}<label class="ck"><input type="checkbox" data-show="pass"> パスワードを表示する</label>
+   <p class="msg" id="lm" role="alert"></p><button class="btn w">ログイン</button>
+   <p class="warn">デモサイトのため、ほかのサイトで使っているパスワードは入力しないでください。</p></form>
+  <div class="box sf" data-r style="--d:.12s"><h2 class="t2">はじめての方</h2><p class="lead sm">会員登録をすると、注文履歴の確認やお届け先の保存ができます。登録は1分で完了します。</p>
+   <ul style="margin:0;padding-left:1.2em;font-size:14px;line-height:2"><li>はじめてのご注文で10%オフ</li><li>誕生月にミニサイズをプレゼント</li><li>定期便の管理がかんたん</li></ul>
+   <a class="btn o w" href="#register">会員登録する</a>${back==='checkout'?`<button class="link" id="guest" style="justify-self:center">会員登録せずに購入手続きへ進む　→</button>`:''}</div>
+ </div></div></div>`},
+
+register(){return `<div class="pg"><div class="wrap">${crumb([['ログイン','login'],['会員登録']])}
+ <div class="ptl c"><span class="eb" data-r>Create account</span><h1 class="ttl" data-r style="--d:.1s">会員登録</h1></div>
+ <form class="form" id="rf" novalidate style="max-width:519px;margin:0 auto" data-r>
+  ${fd('name','お名前','text','','name')}${fd('email','メールアドレス','email','ログインと注文確認メールに使います','email')}${fd('pass','パスワード','password','英字と数字をふくむ8文字以上','new-password')}<label class="ck"><input type="checkbox" data-show="pass"> パスワードを表示する</label>
+  <label class="ck"><input type="checkbox" id="agree"> 利用規約とプライバシーポリシーに同意する</label>
+  <p class="msg" id="rm" role="alert"></p><button class="btn w">${ss.get('suu_after','')==='checkout'?'会員登録して購入手続きへ進む':'会員登録する'}</button>
+  <p class="warn" style="text-align:center">登録した情報は、このブラウザの中にだけ保存されます（デモ）。</p>
+  <a class="link" href="#login" style="text-align:center">すでに会員の方はこちら　→</a></form></div></div>`},
+
+checkout(){const me=auth.me();const d=ss.get('suu_ship',null)||(me?{name:nm(me),email:me.email,...(me.ship||{})}:{});const pay=ss.get('suu_pay','card');
+ return `<div class="pg"><div class="wrap">${steps(0)}
+ <div class="ptl"><span class="eb" data-r>Checkout</span><h1 class="ttl" data-r style="--d:.1s">お届け先・お支払い</h1></div>
+ ${me?'':`<div class="info" style="margin:0 0 40px;justify-content:space-between"><span>会員の方は、ログインするとお届け先の入力を省略できます。</span><a class="btn o" href="#login" id="toLogin">ログインして入力を省略する</a></div>`}
+ <div class="cartg"><form class="form" id="cf" novalidate data-r>
+  <h2 class="t2">お届け先</h2>
+  ${fd('name','お名前','text','','name',d.name||nm(d))}
+  ${me?'':fd('email','メールアドレス','email','ご注文確認メールをお送りします','email',d.email)}
+  <div class="f2">${fd('zip','郵便番号','text','ハイフンなしで入力できます','postal-code',d.zip,'inputmode="numeric"')}<div class="fd"><label for="pref">都道府県</label><span class="hint">&nbsp;</span><select id="pref" name="pref" autocomplete="address-level1">${['','北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'].map(p=>`<option ${p===(d.pref||'')?'selected':''} value="${p}">${p||'選択してください'}</option>`).join('')}</select><span class="er"></span></div></div>
+  ${fd('addr','市区町村・番地','text','','address-line1',d.addr)}${fd('bld','建物名・部屋番号（任意）','text','','address-line2',d.bld)}${fd('tel','電話番号','tel','配送の連絡に使います。ハイフンなしで入力できます','tel',d.tel,'inputmode="tel"')}
+  <h2 class="t2" style="margin-top:24px">お支払い方法</h2>
+  <div class="pay">${[['card','クレジットカード','VISA / Mastercard / JCB / AMEX'],['konbini','コンビニ払い','ご注文後、3日以内にお支払いください'],['cod','代金引換','手数料330円（税込）']].map(([v,l,s])=>`<label><input type="radio" name="pay" value="${v}" ${pay===v?'checked':''}><span>${l}<small>${s}</small></span></label>`).join('')}</div>
+  <div class="cardf" id="cardf" ${pay==='card'?'':'hidden'}><p class="warn">デモのため実際の決済は行われません。本物のカード番号は入力しないでください。</p>
+   ${fd('cno','カード番号','text','デモ用の番号：4242 4242 4242 4242','off','','inputmode="numeric"')}<div class="f2">${fd('exp','有効期限（月 / 年）','text','例：12 / 29','off','','inputmode="numeric"')}${fd('cvc','セキュリティコード','text','カード裏面の3〜4桁','off','','inputmode="numeric"')}</div></div>
+ </form>${sumBox(pay,`<button class="btn w" form="cf">注文内容の確認へ</button>`,true)}</div></div></div>`},
+
+confirm(){const d=ss.get('suu_ship',null),pay=ss.get('suu_pay','card'),l4=ss.get('suu_l4','');if(!d)return V.checkout();const me=auth.me();
+ const PAY={card:`クレジットカード（•••• ${esc(l4)}）`,konbini:'コンビニ払い',cod:'代金引換（手数料330円）'};
+ const t=new Date();t.setDate(t.getDate()+3);const t2=new Date();t2.setDate(t2.getDate()+5);const f=x=>`${x.getMonth()+1}月${x.getDate()}日（${'日月火水木金土'[x.getDay()]}）`;
+ return `<div class="pg"><div class="wrap">${steps(1)}
+ <div class="ptl"><span class="eb" data-r>Confirm</span><h1 class="ttl" data-r style="--d:.1s">ご注文内容の確認</h1></div>
+ <div class="cartg"><div class="cf" data-r>
+  <div><b>お届け先</b><p>${esc(d.name||nm(d))} 様\n〒${esc(d.zip)} ${esc(d.pref)}${esc(d.addr)} ${esc(d.bld||'')}\n${esc(d.tel)}${me?'':'\n'+esc(d.email)}</p><a class="link" href="#checkout">お届け先を変更する</a></div>
+  <div><b>お支払い方法</b><p>${PAY[pay]}</p><a class="link" href="#checkout">お支払い方法を変更する</a></div>
+  <div><b>お届け予定</b><p>${f(t)}〜${f(t2)}</p><span></span></div>
+ </div>${sumBox(pay,`<button class="btn w" id="place">注文を確定する</button><a class="link" href="#checkout" style="text-align:center">お届け先・お支払いに戻る</a>`,true)}</div></div></div>`},
+
+complete(){const o=ss.get('suu_last',null);return `<div class="pg"><div class="wrap">${steps(2)}
+ <div class="done"><div class="ok">✓</div><span class="eb">Thank you</span><h1 class="ttl">ご注文ありがとうございます</h1>
+ ${o?`<b style="font-weight:500">ご注文番号　${esc(o.no)}</b>`:''}<p class="lead">ご注文内容の確認メールをお送りしました（デモのため実際には届きません）。<br>商品の到着まで、もうしばらくお待ちください。</p>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px"><a class="btn" href="#top">トップへ戻る</a><a class="btn o" href="#shop">買い物を続ける</a></div></div></div></div>`},
+
+mypage(){const me=auth.me();if(!me)return V.login();const os=store.get('suu_orders',[]).filter(o=>o.email===me.email);return `<div class="pg"><div class="wrap">${crumb([['マイページ']])}
+ <div class="ptl"><span class="eb" data-r>My page</span><h1 class="ttl" data-r style="--d:.1s">${esc(nm(me))} 様</h1><p class="lead">${esc(me.email)}</p></div>
+ <h2 class="t2" style="margin-bottom:20px">ご注文履歴</h2>
+ <div style="display:grid;gap:12px;max-width:760px">${os.length?os.slice().reverse().map(o=>`<div class="ord"><b style="font-weight:500">${esc(o.no)}　<span class="lead" style="font-weight:400">${esc(o.date)}</span></b><span>${o.items.map(i=>esc(i.name)+' × '+i.qty).join('、')}</span><span>合計 ${yen(o.total)}</span></div>`).join(''):`<p class="lead">まだご注文はありません。</p>`}</div>
+ <button class="btn o" id="logout" style="margin-top:40px">ログアウト</button></div></div>`},
+
+notfound(){return `<div class="pg"><div class="wrap"><div class="empty"><span class="eb">Not found</span><h1 class="t2">ページが見つかりません</h1><a class="btn" href="#top">トップへ戻る</a></div></div></div>`}
+};
+const fd=(id,label,type,hint,ac,val,ex='')=>`<div class="fd"><label for="${id}">${label}</label>${hint?`<span class="hint" id="${id}-h">${hint}</span>`:''}<input id="${id}" name="${id}" type="${type}" autocomplete="${ac}" value="${esc(val||'')}" ${hint?`aria-describedby="${id}-h"`:''} ${ex}><span class="er"></span></div>`;
+const nm=u=>u?(u.name||[u.sei,u.mei].filter(Boolean).join(' ')):'';
+
+/* router */
+let timer=null,obs=null,jump=null;
+const route=()=>{const h=(location.hash||'#top').slice(1)||'top';if(h.startsWith('product-'))return['product',h.slice(8)];return[V[h]&&!['fd','product','notfound'].includes(h)?h:'notfound']};
+const render=(first)=>{const [name,arg]=route();const view=$('#view');
+ if(name==='checkout'||name==='confirm'){if(!cart.count()){location.hash='cart';return}if(name==='confirm'&&!ss.get('suu_ship',null)){location.hash='checkout';return}}
+ const go=()=>{clearInterval(timer);view.innerHTML=V[name](arg);window.scrollTo({top:0,behavior:'instant'});bind(name,arg);view.classList.remove('out');
+  const isTop=name==='top';hdState(isTop);$('#scta').style.display=isTop?'':'none';
+  if(jump){const t=document.getElementById(jump);jump=null;if(t)setTimeout(()=>t.scrollIntoView({behavior:'smooth'}),350)}
+  document.title=(name==='top'?'':({shop:'商品一覧',product:pById(arg)?.name||'',cart:'カート',login:'ログイン',register:'会員登録',checkout:'お届け先・お支払い',confirm:'ご注文内容の確認',complete:'ご注文完了',mypage:'マイページ'}[name]||'')+' | ')+'Suu オンラインストア'};
+ if(first)go();else{view.classList.add('out');setTimeout(go,300)}};
+
+/* header */
+const hdState=isTop=>{const hd=$('#hd');const f=()=>{const solid=!isTop||scrollY>40;hd.classList.toggle('solid',solid);hd.classList.toggle('clear',!solid);const s=$('#scta');if(s)s.classList.toggle('on',isTop&&scrollY>window.innerHeight*.6)};window.onscroll=()=>{f();para()};f()};
+const para=()=>{const im=$('#para');if(!im||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=im.parentElement.getBoundingClientRect();const p=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform=`translateY(${(p*-6).toFixed(2)}%)`};
+
+/* reveal */
+const reveal=()=>{if(obs)obs.disconnect();const els=$$('[data-r]');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+ const m=new Map();obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){(m.get(e.target)||[]).forEach(x=>x.classList.add('in'));obs.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:.08});
+ els.forEach(e=>{const t=e.dataset.r==='img'?e.parentElement:e;if(!m.has(t))m.set(t,[]);m.get(t).push(e);obs.observe(t)})};
+
+/* accordion smooth */
+const accs=()=>$$('.acc details').forEach(d=>{const s=$('summary',d),a=$('.ans',d);s.addEventListener('click',e=>{e.preventDefault();if(matchMedia('(prefers-reduced-motion:reduce)').matches){d.open=!d.open;return}
+ if(d.open){a.style.height=a.scrollHeight+'px';requestAnimationFrame(()=>a.style.height='0px');setTimeout(()=>{d.open=false;a.style.height=''},450)}
+ else{d.open=true;const h=a.scrollHeight;a.style.height='0px';requestAnimationFrame(()=>a.style.height=h+'px');setTimeout(()=>a.style.height='',450)}})});
+
+/* hero slider */
+const slider=()=>{const hero=$('#hero');if(!hero)return;const sl=$$('.sl',hero),bars=$$('.bar',hero);let i=0;const DUR=6000;hero.style.setProperty('--dur',DUR/1000+'s');
+ const show=n=>{i=(n+sl.length)%sl.length;sl.forEach((s,k)=>{s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i);$$('a',s).forEach(a=>a.tabIndex=k===i?0:-1)});bars.forEach((b,k)=>{b.classList.remove('on');if(k===i){void b.offsetWidth;b.classList.add('on')}});$('#cnt').textContent=`0${i+1} / 0${sl.length}`};
+ const start=()=>{clearInterval(timer);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;timer=setInterval(()=>show(i+1),DUR)};
+ bars.forEach(b=>b.onclick=()=>{show(+b.dataset.i);start()});$('#prev').onclick=()=>{show(i-1);start()};$('#next').onclick=()=>{show(i+1);start()};
+ hero.onmouseenter=()=>{clearInterval(timer);hero.classList.add('paused')};hero.onmouseleave=()=>{hero.classList.remove('paused');start()};
+ hero.onkeydown=e=>{if(e.key==='ArrowRight'){show(i+1);start()}if(e.key==='ArrowLeft'){show(i-1);start()}};
+ let x0=null;hero.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});hero.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){show(i+(dx<0?1:-1));start()}x0=null});
+ start()};
+
+/* product grid with filter */
+const grid=(name)=>{const g=$('#tg');if(!g)return;
+ if(name==='shop'){let l=P.filter(p=>p.cat===state.cat);if(state.sort==='low')l.sort((a,b)=>a.sizes[0][1]-b.sizes[0][1]);if(state.sort==='high')l.sort((a,b)=>b.sizes[0][1]-a.sizes[0][1]);g.innerHTML=l.map(card).join('');const s=$('#sort');if(s){s.value=state.sort;s.onchange=()=>{state.sort=s.value;grid('shop');filter(true);reveal()}}}
+ filter(false)};
+const filter=anim=>{$$('#tg .card').forEach((c,k)=>{const ok=state.con==='すべて'||c.dataset.tags.includes(state.con);c.classList.toggle('hide',!ok);if(ok&&anim){c.classList.remove('fade');void c.offsetWidth;c.style.animationDelay=k*.06+'s';c.classList.add('fade');c.classList.add('in')}})};
+
+/* bind per view */
+const bind=(name,arg)=>{
+ slider();accs();grid(name);reveal();para();
+ $$('.chip[data-con]').forEach(b=>b.onclick=()=>{state.con=b.dataset.con;$$('.chip[data-con]').forEach(x=>x.setAttribute('aria-pressed',x===b));filter(true)});
+ $$('[data-cat2]').forEach(b=>b.onclick=()=>{state.cat=b.dataset.cat2;state.con='すべて';render()});
+ if(name==='product'){const p=pById(arg);if(!p)return;let s=0,q=1;
+  $$('.thumbs button').forEach(b=>b.onclick=()=>{const m=$('#gm');m.style.opacity=0;setTimeout(()=>{m.src=IMG(b.dataset.g);m.style.opacity=1},200);$$('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $$('#sz .chip').forEach(b=>b.onclick=()=>{s=+b.dataset.s;$$('#sz .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#price').innerHTML=`${yen(p.sizes[s][1])}<small style="font-size:14px;font-weight:400">（税込）</small>`});
+  $$('[data-q]').forEach(b=>b.onclick=()=>{q=Math.max(1,Math.min(9,q+ +b.dataset.q));$('#qty').textContent=q});
+  $('#add').onclick=()=>{cart.add(p.id,s,q);toast(`<span>カートに追加しました</span><a href="#cart">カートを見る</a>`)};
+  $('#now').onclick=()=>{cart.add(p.id,s,q);location.hash='checkout'}}
+ if(name==='cart'){$$('[data-cq]').forEach(b=>b.onclick=()=>{const a=cart.items();const it=a[+b.dataset.k];it.qty=Math.max(1,Math.min(9,it.qty+ +b.dataset.cq));cart.save(a);rerender()});
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{const a=cart.items();a.splice(+b.dataset.rm,1);cart.save(a);rerender();toast('商品を削除しました')})}
+ if(name==='login'||(name==='mypage'&&!auth.me())){const f=$('#lf');if(f)f.onsubmit=async e=>{e.preventDefault();const em=f.email.value.trim().toLowerCase(),pw=f.pass.value;clr(f);let ok=true;
+   if(!/^\S+@\S+\.\S+$/.test(em)){err(f.email,'メールアドレスの形式を確認してください');ok=false}if(!pw){err(f.pass,'パスワードを入力してください');ok=false}if(!ok)return;
+   const u=auth.users()[em];if(!u||u.h!==await hash(pw)){$('#lm').textContent='メールアドレスまたはパスワードが違います。はじめての方は会員登録をしてください。';return}
+   auth.login(em);toast(`${esc(nm(u))} 様、おかえりなさい`);const a=ss.get('suu_after','');ss.set('suu_after','');location.hash=a||'mypage'};
+  const g=$('#guest');if(g)g.onclick=()=>{ss.set('suu_guest',true);ss.set('suu_after','');location.hash='checkout'}}
+ if(name==='register'){const f=$('#rf');f.onsubmit=async e=>{e.preventDefault();clr(f);let ok=true;const v=k=>f[k].value.trim();
+  if(!v('name')){err(f.name,'お名前を入力してください');ok=false}
+  if(!/^\S+@\S+\.\S+$/.test(v('email'))){err(f.email,'メールアドレスの形式を確認してください');ok=false}
+  if(!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(f.pass.value)){err(f.pass,'英字と数字をふくむ8文字以上にしてください');ok=false}
+  if(!$('#agree').checked){$('#rm').textContent='利用規約への同意が必要です';ok=false}if(!ok)return;
+  const em=v('email').toLowerCase();const us=auth.users();if(us[em]){err(f.email,'このメールアドレスはすでに登録されています');return}
+  us[em]={name:v('name'),email:em,h:await hash(f.pass.value)};store.set('suu_users',us);auth.login(em);toast('会員登録が完了しました');
+  const a=ss.get('suu_after','');ss.set('suu_after','');location.hash=a||'mypage'}}
+ if(name==='checkout'){const f=$('#cf');
+  $$('input[name=pay]').forEach(r=>r.onchange=()=>{ss.set('suu_pay',r.value);$('#cardf').hidden=r.value!=='card';const box=$('.sum');box.outerHTML=sumBox(r.value,`<button class="btn w" form="cf">注文内容の確認へ</button>`,true)});
+  $('#zip').oninput=e=>{let d=e.target.value.replace(/[^\d]/g,'').slice(0,7);e.target.value=d.length>3?d.slice(0,3)+'-'+d.slice(3):d};
+  const cn=$('#cno');cn.oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})(?=.)/g,'$1 ')};
+  $('#exp').oninput=e=>{let d=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=d.length>2?d.slice(0,2)+' / '+d.slice(2):d};
+  $('#cvc').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)};
+  f.onsubmit=e=>{e.preventDefault();clr(f);let ok=true;const v=k=>(f[k]?.value||'').trim();
+   [['name','お名前'],['addr','市区町村・番地']].forEach(([k,l])=>{if(!v(k)){err(f[k],l+'を入力してください');ok=false}});
+   if(f.email&&!/^\S+@\S+\.\S+$/.test(v('email'))){err(f.email,'メールアドレスの形式を確認してください');ok=false}
+   if(!/^\d{3}-\d{4}$/.test(v('zip'))){err(f.zip,'郵便番号は7桁で入力してください');ok=false}
+   if(!v('pref')){err(f.pref,'都道府県を選んでください');ok=false}
+   if(!/^0\d{1,4}-?\d{1,4}-?\d{3,4}$/.test(v('tel').replace(/\s/g,''))){err(f.tel,'電話番号を確認してください');ok=false}
+   const pay=f.pay.value;if(pay==='card'){const n=v('cno').replace(/\s/g,'');if(!/^\d{14,16}$/.test(n)){err(f.cno,'カード番号を確認してください');ok=false}
+    const m=v('exp').match(/^(\d{2}) \/ (\d{2})$/);if(!m||+m[1]<1||+m[1]>12){err(f.exp,'MM / YY の形で入力してください');ok=false}if(!/^\d{3,4}$/.test(v('cvc'))){err(f.cvc,'3〜4桁で入力してください');ok=false}
+    if(ok)ss.set('suu_l4',n.slice(-4))}
+   if(!ok){const b=$('.fd.bad',f);if(b)b.scrollIntoView({behavior:'smooth',block:'center'});return}
+   const me=auth.me();ss.set('suu_ship',{name:v('name'),email:me?me.email:v('email'),zip:v('zip'),pref:v('pref'),addr:v('addr'),bld:v('bld'),tel:v('tel')});ss.set('suu_pay',pay);
+   if(me){const us=auth.users();us[me.email].ship={zip:v('zip'),pref:v('pref'),addr:v('addr'),bld:v('bld'),tel:v('tel')};store.set('suu_users',us)}
+   location.hash='confirm'}}
+ if(name==='confirm'){const b=$('#place');if(b)b.onclick=()=>{b.disabled=true;b.textContent='処理しています…';setTimeout(()=>{const d=ss.get('suu_ship',{}),pay=ss.get('suu_pay','card');const t=cart.totals(pay);const now=new Date();const p2=n=>String(n).padStart(2,'0');
+  const no=`SUU-${now.getFullYear()}${p2(now.getMonth()+1)}${p2(now.getDate())}-${String(Math.floor(Math.random()*9000)+1000)}`;
+  const o={no,date:`${now.getFullYear()}/${p2(now.getMonth()+1)}/${p2(now.getDate())}`,email:d.email,items:cart.lines().map(x=>({name:x.p.name,qty:x.qty})),total:t.total};
+  const os=store.get('suu_orders',[]);os.push(o);store.set('suu_orders',os);ss.set('suu_last',o);cart.save([]);ss.set('suu_ship',null);ss.set('suu_guest',false);location.hash='complete'},900)}}
+ $$('[data-show]').forEach(c=>c.onchange=()=>{const i=document.getElementById(c.dataset.show);if(i)i.type=c.checked?'text':'password'});
+ {const t=$('#toLogin');if(t)t.onclick=()=>ss.set('suu_after','checkout')}
+ if(name==='mypage'){const l=$('#logout');if(l)l.onclick=()=>{auth.logout();toast('ログアウトしました');location.hash='top'}}
+};
+const rerender=()=>{const y=scrollY;const [n,a]=route();$('#view').innerHTML=V[n](a);bind(n,a);$$('[data-r]').forEach(e=>e.classList.add('in'));scrollTo(0,y)};
+const err=(inp,m)=>{const w=inp.closest('.fd');if(!w)return;w.classList.add('bad');$('.er',w).textContent=m;inp.setAttribute('aria-invalid','true')};
+document.addEventListener('input',e=>{const w=e.target.closest&&e.target.closest('.fd.bad');if(w){w.classList.remove('bad');$('.er',w).textContent='';e.target.removeAttribute('aria-invalid')}});
+const clr=f=>{$$('.fd',f).forEach(w=>{w.classList.remove('bad');$('.er',w).textContent='';$$('input,select',w).forEach(i=>i.removeAttribute('aria-invalid'))});$$('.msg',f).forEach(m=>m.textContent='')};
+
+/* global clicks */
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-go]');if(c&&!e.target.closest('a,button')){location.hash=c.dataset.go;return}
+ const cat=e.target.closest('[data-cat]');if(cat){state.cat=cat.dataset.cat;state.con='すべて';if(location.hash==='#shop'){e.preventDefault();render()}}
+ else if(e.target.closest('a[href="#shop"]'))state.cat='face';
+ const j=e.target.closest('[data-jump]');if(j){if((location.hash||'#top')==='#top'||location.hash===''){e.preventDefault();const t=document.getElementById(j.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth'})}else jump=j.dataset.jump}
+ if(e.target.closest('[data-close]')||e.target.closest('#drawer a'))drawer(false);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('[data-go]');if(c)location.hash=c.dataset.go}if(e.key==='Escape')drawer(false)});
+const drawer=o=>{const d=$('#drawer');d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':''};
+$('#menuB').onclick=()=>drawer(true);
+window.addEventListener('hashchange',()=>render());
+badge();acct();render(true);
+}
+</script>
+</body>
+</html>
