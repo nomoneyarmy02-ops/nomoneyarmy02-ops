@@ -21,6 +21,10 @@
 [**VEGETARIA DAIKANYAMA**](https://www.figma.com/proto/S8czVQ5VlrJK7QgduPCivl/VEGETARIA-DAIKANYAMA?page-id=5505%3A33&node-id=5505-123&starting-point-node-id=5505%3A123&scaling=scale-down-width&content-scaling=fixed&hide-ui=1)&ensp;Brand・Web・[App](https://www.figma.com/proto/S8czVQ5VlrJK7QgduPCivl/VEGETARIA-DAIKANYAMA?page-id=5504%3A33&node-id=5504-59&starting-point-node-id=5504%3A59&scaling=scale-down-width&content-scaling=fixed&hide-ui=1)<br>
 「いい野菜を、もっと日常に。」を掲げる八百屋のブ⁠ラ⁠ン⁠デ⁠ィ⁠ン⁠グ
 
+[**ティラノサウルスの倒し方**](https://same-hedge-84606335.figma.site/)&ensp;自⁠主⁠制⁠作<br>
+恐竜の論文をもとにした、ゲーム感覚の科学ア⁠プ⁠リ<br>
+App（[日本語](https://same-hedge-84606335.figma.site/)・[한국어](https://parrot-size-31457765.figma.site/)）
+
 ### Tools
 
 Figma ・ Illustrator ・ Photoshop ・ InDesign
