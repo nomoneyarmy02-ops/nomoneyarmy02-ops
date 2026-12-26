@@ -18,7 +18,7 @@
 [**SUMMIT BURGER**](https://www.figma.com/proto/M7FPycWZ59PcqgdY8wdhG5/Summit-Burger?page-id=2%3A3&node-id=2-6&starting-point-node-id=2%3A6&scaling=scale-down-width&content-scaling=fixed&hide-ui=1)&ensp;Web・[App](https://www.figma.com/proto/M7FPycWZ59PcqgdY8wdhG5/Summit-Burger?page-id=2%3A5&node-id=5-340&starting-point-node-id=5%3A340&scaling=scale-down-width&content-scaling=fixed&hide-ui=1)（架⁠空⁠ブ⁠ラ⁠ン⁠ド）<br>
 空からバーガーが降る、デリバリー中心のサ⁠イ⁠トとア⁠プ⁠リ
 
-**VEGETARIA DAIKANYAMA**&ensp;Brand<br>
+[**VEGETARIA DAIKANYAMA**](https://www.figma.com/proto/S8czVQ5VlrJK7QgduPCivl/VEGETARIA-DAIKANYAMA?page-id=5505%3A33&node-id=5505-123&starting-point-node-id=5505%3A123&scaling=scale-down-width&content-scaling=fixed&hide-ui=1)&ensp;Brand<br>
 「いい野菜を、もっと日常に。」を掲げる八百屋のブ⁠ラ⁠ン⁠デ⁠ィ⁠ン⁠グ
 
 ### Tools
